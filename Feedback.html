@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEA POP</title>
+
+    <style>
+        .rectangle {
+            position: absolute;
+            width: 540px;
+            height: 88px;
+            background-color: rgb(16, 55, 99);
+            top: 0px;
+            right: 0px;
+        }
+
+        .rectangle2 {
+            position: absolute;
+            width: 780px;
+            height: 88px;
+            background-color: rgb(16, 55, 99);
+            top: 0px;
+            left: 0px;
+        }
+
+        .vertical-line2 {
+            position: absolute;
+            top: 11px;
+            left: 77.6%;
+            width: 2px;
+            height: 11vh;
+            background-color: white;
+        }
+
+        .vertical-line3 {
+            position: absolute;
+            top: 11px;
+            left: 67.4%;
+            width: 2px;
+            height: 11vh;
+            background-color: white;
+        }
+
+        .vertical-line4 {
+            position: absolute;
+            top: 11px;
+            left: 50.3%;
+            width: 2px;
+            height: 11vh;
+            background-color: white;
+        }
+
+        body {
+            font-family: 'Book Antiqua', sans-serif;
+            background: white;
+            margin: 0;
+        }
+
+        /* CENTERED FORM */
+        .container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            width: 650px;
+            border-radius: 15px;
+            box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.15);
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+
+        h2 {
+    display:flex;
+    position: absolute;
+    top: 6%;
+    left: 15%;
+    transform: translate(-50%, -50%);
+    font-size: 50px;
+    font-family: 'Book Antiqua', sans-serif;
+    font-weight: 900;
+    color: white;
+    text-shadow: 2px 2px 5px black;
+    margin: 0;
+    white-space: nowrap;
+    z-index: 2;
+}
+
+h3 {
+    display: flex;
+    position: absolute;
+    top:11%;
+    left: 15%;
+    transform: translate(-50%, -50%);
+    font-size: 20px;
+    font-family: 'Book Antiqua', sans-serif;
+    font-weight: 400;
+    color: white;
+    text-shadow: 2px 2px 5px black;
+    margin: 0;
+    white-space: nowrap;
+    z-index: 2;
+}
+
+        textarea {
+            width: 90%;
+            height: 200px;
+            font-family: 'Book Antiqua', sans-serif;
+            margin-left: 60px;
+            margin-top: 80px;
+            padding: 15px;
+            font-size: 18px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            resize: none;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 90%;
+            padding: 15px;
+            margin-top: 20px;
+            margin-left: 60px;;
+            background: #0073e6;
+            border: none;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #055bb5;
+        }
+
+        .nav {
+            position: absolute;
+            top: 10px;
+            right: 30px;
+            font-size: 30px;
+        }
+
+        .nav_menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            gap: 20px;
+            font-size: 30px;
+        }
+
+        .nav_menu-item a {
+            text-decoration: none;
+            font-size: 30px;
+            color: white;
+            padding: 10px 15px;
+            background: rgba(25, 63, 108);
+            border-radius: 5px;
+            display: inline-block;
+        }
+
+        .nav_menu-item a:hover {
+            background: deepskyblue;
+            color: white;
+        }
+
+    </style>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@700&display=swap" rel="stylesheet">
+</head>
+
+<body style="background-image: url('file:///C:/Users/ACER/Documents/codes/code/python/HTML/a9725089-4e27-4d03-a8bb-b3787083dcb9.jpg'); background-size: cover; background-position: center -2%; background-repeat: no-repeat;">
+    <h2>SEA POP</h2>
+    <h3>Ateneo de Zamboanga Senior High</h3>
+    <sections>
+        <div class="rectangle"></div>
+        <div class="rectangle2"></div>
+        <div class="vertical-line2"></div>
+        <div class="vertical-line3"></div>
+        <div class="vertical-line4"></div>
+    </sections>
+
+    <nav class="nav">
+            <ul class="nav_menu">
+                <li class="nav_menu-item"><a href="Details.html">Details</a></li>
+                <li class="nav_menu-item"><a href="Location.html">Tracker map</a></li>
+                <li class="nav_menu-item"><a href="SEAPOP.html">Home</a></li>
+                <li class="nav_menu-item"><a href="feedbackform.html">View Feedbacks</a></li>
+            </ul>
+        </nav>
+
+    
+    <h1>Leave a Review</h1>
+    <form id="feedbackForm">
+    <textarea id="feedback" placeholder="Write your feedback..." required></textarea>
+    <button type="submit">Submit Feedback</button>
+    </form>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+
+    document.getElementById("feedbackForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        let feedbackText = document.getElementById("feedback").value;
+
+        let feedbacks = JSON.parse(localStorage.getItem("feedbacks")) || [];
+
+        feedbacks.push(feedbackText);
+
+        localStorage.setItem("feedbacks", JSON.stringify(feedbacks));
+
+        alert("Feedback saved successfully!");
+
+        document.getElementById("feedback").value = "";
+
+        // 👉 OPTIONAL: go to feedback page after submit
+        window.location.href = "feedbackform.html";
+    });
+
+});
+</script>
+
+    
+
+    
+
+</body>
+</html>
+

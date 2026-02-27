@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEA POP</title>
+
+    <style>
+        .rectangle {
+            position: absolute;
+            width: 540px;
+            height: 125px;
+            background-color: rgb(16, 55, 99);
+            top: 0px;
+            right: 0px;
+        }
+
+        .rectangle2 {
+            position: absolute;
+            width: 780px;
+            height: 125px;
+            background-color: rgb(16, 55, 99);
+            top: 0px;
+            left: 0px;
+        }
+
+
+        .vertical-line2 {
+            position: absolute;
+            top: 11px;
+            left: 87.4%;
+            width: 2px;
+            height: 16vh;
+            background-color: white;
+        }
+
+        .vertical-line3 {
+            position: absolute;
+            top: 11px;
+            left: 71%;
+            width: 2px;
+            height: 16vh;
+            background-color: white;
+        }
+
+        .logo-image img {
+            position:absolute;
+            display: block;        /* stack vertically */
+            width: 110px; 
+            height: 110px;
+            margin-top:-115px;   /* space between images */
+            margin-left: 28%;
+            z-index: 2;
+        }
+
+        h2 {
+            display:flex;
+            position: absolute;
+            top: 6%;
+            left: 15%;
+            transform: translate(-50%, -50%);
+            font-size: 70px;
+            font-family: 'Book Antiqua', sans-serif;
+            font-weight: 900;
+            color: white;
+            text-shadow: 2px 2px 5px black;
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        h3 {
+            display: flex;
+            position: absolute;
+            top:14%;
+            left: 15%;
+            transform: translate(-50%, -50%);
+            font-size: 23px;
+            font-family: 'Book Antiqua', sans-serif;
+            font-weight: 400;
+            color: white;
+            text-shadow: 2px 2px 5px black;
+            margin: 0;
+            white-space: nowrap;
+        }
+    </style>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('file:///C:/Users/ACER/Documents/codes/code/python/HTML/a9725089-4e27-4d03-a8bb-b3787083dcb9.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        /* NAV */
+        .nav {
+            position: absolute;
+            top: 10px;
+            right: 30px;
+        }
+
+        .nav_menu {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .nav_menu-item a {
+            text-decoration: none;
+            font-size: 30px;
+            color: white;
+            padding: 20px 20px;
+            background: rgba(25, 63, 108);
+            border-radius: 5px;
+    
+        }
+
+        .nav_menu-item a:hover {
+            background: deepskyblue;
+            color: white;
+        }
+
+        /* MAP UI */
+        .container {
+            max-width: 1000px;
+            margin: 120px auto;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: #667eea;
+            color: white;
+            padding: 20px;
+        }
+
+        .map-container {
+            height: 400px;
+        }
+
+        #map {
+            height: 100%;
+            width: 100%;
+        }
+
+        .controls {
+            padding: 15px;
+        }
+
+        button {
+            padding: 10px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        .coordinates-panel {
+            padding: 15px;
+            font-family: monospace;
+        }
+
+        .status-badge.active {
+            color: green;
+        }
+
+        .status-badge.inactive {
+            color: red;
+        }
+
+
+    </style>
+</head>
+
+<body>
+    <div class="logo-image">
+        <img src="revisedlogo.png">
+    </div>
+    <section>
+        <div class="rectangle"></div>
+        <div class="rectangle2"></div>
+        <div class="vertical-line2"></div>
+        <div class="vertical-line3"></div>
+    </section>
+
+    <h2>SEA POP</h1>
+    <h3>Ateneo de Zamboanga Senior High</h2>
+    <!-- NAV -->
+    <nav class="nav">
+        <ul class="nav_menu">
+            <li class="nav_menu-item"><a href="Details.html">Details</a></li>
+            <li class="nav_menu-item"><a href="Feedback.html">Feedbacks</a></li>
+            <li class="nav_menu-item"><a href="SEAPOP.html">Home</a></li>
+        </ul>
+    </nav>
+
+    <!-- MAP TRACKER -->
+    <div class="container">
+        <div class="header">
+            <h1>Tracking</h1>
+            <p>Philippines Tracker</p>
+        </div>
+
+        <div class="map-container">
+            <div id="map"></div>
+        </div>
+
+        <div class="controls">
+            <button onclick="startTracking()">▶ Start</button>
+            <button onclick="stopTracking()">⏹ Stop</button>
+        </div>
+
+        <div class="coordinates-panel">
+            <p>Latitude: <span id="latDisplay">0</span></p>
+            <p>Longitude: <span id="lngDisplay">0</span></p>
+            <p>Status: <span id="connectionStatus" class="status-badge active">Connected</span></p>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        let map;
+        let marker;
+        let isTracking = false;
+        let interval;
+
+        const START = { lat: 7.118616, lng: 122.270199 };
+        let current = { ...START };
+
+        function initMap() {
+            map = new google.maps.Map(document.getElementById("map"), {
+                center: current,
+                zoom: 15
+            });
+
+            marker = new google.maps.Marker({
+                position: current,
+                map: map
+            });
+
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            document.getElementById("latDisplay").textContent = current.lat.toFixed(6);
+            document.getElementById("lngDisplay").textContent = current.lng.toFixed(6);
+        }
+
+        function moveRandom() {
+            current.lat += (Math.random() - 0.5) * 0.01;
+            current.lng += (Math.random() - 0.5) * 0.01;
+
+            marker.setPosition(current);
+            map.panTo(current);
+            updateDisplay();
+        }
+
+        function startTracking() {
+            if (!isTracking) {
+                isTracking = true;
+                interval = setInterval(moveRandom, 2000);
+                document.getElementById("connectionStatus").textContent = "Connected";
+            }
+        }
+
+        function stopTracking() {
+            isTracking = false;
+            clearInterval(interval);
+            document.getElementById("connectionStatus").textContent = "Stopped";
+        }
+    </script>
+
+    <!-- GOOGLE MAPS API -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBJh3GLd6AwYmC8pNEqjXcrwgI00oll9tI&callback=initMap" async defer></script>
+
+</body>
+</html>

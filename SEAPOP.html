@@ -1,0 +1,259 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+
+<head> 
+    <meta charset="UTF-8"> 
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEA POP</title> 
+    
+    <style>
+        .rectangle {
+            position: absolute;
+            width: 540px;
+            height: 125px;
+            background-color: rgb(16, 55, 99);
+            top: 0px;
+            right: 0px;
+        }
+
+        .rectangle2 {
+            position: absolute;
+            width: 780px;
+            height: 125px;
+            background-color: rgb(16, 55, 99);
+            top: 0px;
+            left: 0px;
+        }
+
+
+        .vertical-line2 {
+            position: absolute;
+            top: 11px;
+            left: 82%;
+            width: 2px;
+            height: 16vh;
+            background-color: white;
+        }
+
+        .logo-image img {
+            position:absolute;
+            display: block;        /* stack vertically */
+            width: 110px; 
+            height: 110px;
+            margin-top:-5px;   /* space between images */
+            margin-left: 28%;
+            z-index: 2;
+        }
+
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@700&display=swap" rel="stylesheet"> 
+</head>
+
+<body style="background-image: url('file:///C:/Users/ACER/Documents/codes/code/python/HTML/a9725089-4e27-4d03-a8bb-b3787083dcb9.jpg'); background-size: cover; background-position: center -2%; background-repeat: no-repeat;" link="white" alink="black" vlink="purple">
+    <div class="logo-image">
+        <img src="revisedlogo.png">
+    </div>
+    
+    
+<section>
+    <div class="rectangle"></div>
+    <div class="rectangle2"></div>
+    <div class="vertical-line2"></div>
+</section>  
+
+<h1>SEA POP</h1>
+<h2>Ateneo de Zamboanga Senior High</h2>
+
+<nav class="nav">
+    <ul class="nav_menu">
+        <li class="nav_menu-item"><a href="Aboutus.html">About Us</a></li>
+        </li>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <li class="nav_menu-item dropdown">
+            <a href="#">Updates</a>
+            <ul class="nav_submenu">
+                <li class="nav_submenu-item"><a href="UPDATES.html">Update 1.0.1</a></li>
+            </ul>
+        
+    </ul>
+</nav>
+
+<nav class="nav2">
+    <ul class="nav_menu2">
+        <li class="nav_menu-item2"><a href="Details.html">Details</a></li>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <li class="nav_menu-item2"><a href="Location.html">Tracker map</a></li>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <li class="nav_menu-item2"><a href="Feedback.html">Feedbacks</a></li>
+    </ul>
+</nav>
+
+<style>
+a {
+    text-decoration: underline;
+    color: white;
+}
+
+h1 {
+    display:flex;
+    position: absolute;
+    top: 6%;
+    left: 15%;
+    transform: translate(-50%, -50%);
+    font-size: 70px;
+    font-family: 'Book Antiqua', sans-serif;
+    font-weight: 900;
+    color: white;
+    text-shadow: 2px 2px 5px black;
+    margin: 0;
+    white-space: nowrap;
+}
+
+h2 {
+    display: flex;
+    position: absolute;
+    top:14%;
+    left: 15%;
+    transform: translate(-50%, -50%);
+    font-size: 23px;
+    font-family: 'Book Antiqua', sans-serif;
+    font-weight: 400;
+    color: white;
+    text-shadow: 2px 2px 5px black;
+    margin: 0;
+    white-space: nowrap;
+}
+#Location-link {
+    position: absolute;
+    top: 65%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 39px;
+    font-family: 'Book Antiqua', sans-serif;
+    color: white;
+    text-shadow: 2px 2px 5px black;
+}
+
+#Buttons3-link,
+#Buttons2-link,
+#Buttons-link,
+#Aboutus-link {
+    position: static;
+}
+
+.nav {
+    position: absolute;
+    top: 28px;
+    right: 50px;
+    z-index: 10;
+}
+
+.nav2 {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 30px;
+    top: 10px;
+}
+
+.nav_menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 20px;
+    font-size: 30px;
+    top: 10px;
+}
+
+.nav_menu2 {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 20px;
+    font-size: 30px;
+    top: 10px;
+}
+
+.nav_menu-item a {
+    position: relative;
+    font-size: 39px;
+    top: 1px;
+    left: 15px;
+    color: rgb(255, 255, 255); 
+    padding: 10px 15px;
+    background: rgba(25, 63, 108);
+    border-radius: 5px;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.nav_menu-item2 a {
+    position: relative;
+    font-size: 50px;
+    top: 230px;
+    right: -13px;
+    color: rgb(255, 255, 255); 
+    padding: 10px 15px;
+    background: rgba(25, 63, 108);
+    border-radius: 5px;
+    display: inline-block;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+
+.nav_submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 87.5%;
+    transform: translateX(-57%);
+    list-style: none;
+    padding: 20px 20px;
+    margin: 0;
+    background: rgba(25, 63, 108);
+    min-width: 90px;
+    font-size: 30px;
+}
+
+
+.dropdown:hover .nav_submenu {
+    display: block;
+}
+
+
+.nav_submenu-item a {
+    text-align: center;
+    position: center;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 15px 15px;
+    font-size: 30px;
+    top: 10px;
+    color:white;
+}
+
+.nav_menu-item2 a:hover {
+    background: deepskyblue;
+    color: white;
+}
+
+.nav_menu-item a:hover {
+    background: deepskyblue;
+    color: white;
+}
+.nav_submenu-item a:hover {
+    background: deepskyblue;
+    
+}
+
+</style>
+
+</body>
+</html>

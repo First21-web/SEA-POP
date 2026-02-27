@@ -1,0 +1,38 @@
+
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;;
+    background-color: bisque;
+    
+}
+
+section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    
+}
+
+button {
+    white-space: nowrap;
+        display: block;
+        margin: 20px auto;
+        text-align: center;
+        font-size: 20px;
+        font-family: 'Book Antiqua', sans-serif;
+}
+
+.map-wrapper {
+    position: relative;
+    width: 800px;
+    height: 500px;
+}
+
+
+.map {
+    z-index: 2;
+}

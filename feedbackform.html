@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedbacks</title>
+
+    <style>
+        body {
+            font-family: 'Book Antiqua', sans-serif;
+            background: white;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 13%;
+        }
+
+        h2 {
+            display:flex;
+            position: absolute;
+            top: 6%;
+            left: 15%;
+            transform: translate(-50%, -50%);
+            font-size: 50px;
+            font-family: 'Book Antiqua', sans-serif;
+            font-weight: 900;
+            color: white;
+            text-shadow: 2px 2px 5px black;
+            margin: 0;
+            white-space: nowrap;
+            z-index: 2;
+        }
+
+        h3 {
+            display: flex;
+            position: absolute;
+            top:11%;
+            left: 15%;
+            transform: translate(-50%, -50%);
+            font-size: 20px;
+            font-family: 'Book Antiqua', sans-serif;
+            font-weight: 400;
+            color: white;
+            text-shadow: 2px 2px 5px black;
+            margin: 0;
+            white-space: nowrap;
+            z-index: 2;
+        }
+
+        #feedbackList {
+            max-width: 600px;
+            margin: 20px auto;
+        }
+
+        .feedback-box {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            background: #f9f9f9;
+            font-size: 18px;
+        }
+
+        /* NAVIGATION (kept as you requested) */
+        .nav {
+            position: absolute;
+            top: 10px;
+            right: 30px;
+            font-size: 20px;
+        }
+
+        .nav_menu {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav_menu-item a {
+            text-decoration: none;
+            font-size: 30px;
+            color: white;
+            padding: 10px 15px;
+            background: rgba(25, 63, 108);
+            border-radius: 5px;
+            display: inline-block;
+        }
+        .nav_menu-item a:hover {
+            background: deepskyblue;
+        }
+
+        .rectangle {
+            position: absolute;
+            width: 540px;
+            height: 88px;
+            background-color: rgb(16, 55, 99);
+            top: 0px;
+            right: 0px;
+        }
+
+        .rectangle2 {
+            position: absolute;
+            width: 780px;
+            height: 88px;
+            background-color: rgb(16, 55, 99);
+            top: 0px;
+            left: 0px;
+        }
+
+        .vertical-line2 {
+            position: absolute;
+            top: 11px;
+            left: 84.8%;
+            width: 2px;
+            height: 11vh;
+            background-color: white;
+        }
+
+        .vertical-line3 {
+            position: absolute;
+            top: 11px;
+            left: 74.9%;
+            width: 2px;
+            height: 11vh;
+            background-color: white;
+        }
+
+        .vertical-line4 {
+            position: absolute;
+            top: 11px;
+            left: 58.1%;
+            width: 2px;
+            height: 11vh;
+            background-color: white;
+        }
+
+        button {
+            background: deepskyblue;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body style="background-image: url('file:///C:/Users/ACER/Documents/codes/code/python/HTML/a9725089-4e27-4d03-a8bb-b3787083dcb9.jpg'); background-size: cover; background-position: center -2%; background-repeat: no-repeat;">
+    <h2>SEA POP</h2>
+    <h3>Ateneo de Zamboanga Senior High</h3>
+    <section>
+        <div class="rectangle"></div>
+        <div class="rectangle2"></div>
+        <div class="vertical-line2"></div>
+        <div class="vertical-line3"></div>
+        <div class="vertical-line4"></div>
+    </section>
+
+    <nav class="nav">
+        <ul class="nav_menu">
+            <li class="nav_menu-item"><a href="Details.html">Process</a></li>
+            <li class="nav_menu-item"><a href="Location.html">Tracker map</a></li>
+            <li class="nav_menu-item"><a href="SEAPOP.html">Home</a></li>
+            <li class="nav_menu-item"><a href="Feedback.html">Feedback</a></li>
+        </ul>
+    </nav>
+
+    <h1>All Feedbacks</h1>
+
+    <div id="feedbackList"></div>
+
+    <script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    let container = document.getElementById("feedbackList");
+
+    function loadFeedbacks() {
+        container.innerHTML = "";
+
+        let feedbacks = JSON.parse(localStorage.getItem("feedbacks")) || [];
+
+        if (feedbacks.length === 0) {
+            container.innerHTML = "<p>No feedback yet.</p>";
+            return;
+        }
+
+        feedbacks.forEach(function(feedback, index) {
+
+            let div = document.createElement("div");
+            div.style.border = "1px solid #ccc";
+            div.style.padding = "10px";
+            div.style.margin = "10px";
+            div.style.borderRadius = "8px";
+
+            let text = document.createElement("p");
+            text.textContent = feedback;
+
+            let btn = document.createElement("button");
+            btn.textContent = "Delete";
+            btn.style.marginTop = "5px";
+
+            // 🔴 DELETE FUNCTION
+            btn.addEventListener("click", function() {
+                let feedbacks = JSON.parse(localStorage.getItem("feedbacks")) || [];
+
+                feedbacks.splice(index, 1); // remove this feedback
+
+                localStorage.setItem("feedbacks", JSON.stringify(feedbacks));
+
+                loadFeedbacks(); // refresh list
+            });
+
+            div.appendChild(text);
+            div.appendChild(btn);
+
+            container.appendChild(div);
+        });
+    }
+
+    loadFeedbacks();
+
+});
+</script>
+    
+</script>
+
+</body>
+</html>

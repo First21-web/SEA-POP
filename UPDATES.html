@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        SEA POP 
+    </title>
+    <style>
+        .rectangle {
+            position: absolute;
+            width: 540px;
+            height: 125px;
+            background-color: rgb(16, 55, 99);
+            top: 0px;
+            right: 0px;
+        }
+
+        .rectangle2 {
+            position: absolute;
+            width: 780px;
+            height: 125px;
+            background-color: rgb(16, 55, 99);
+            top: 0px;
+            left: 0px;
+        }
+
+
+        .vertical-line2 {
+            position: absolute;
+            top: 11px;
+            left: 80%;
+            width: 2px;
+            height: 16vh;
+            background-color: white;
+        }
+
+        .horizontal-line {
+            height: 2px;
+            background-color: black;
+            border-left-width: 50cap;
+            width: 80%;
+            margin: 20px 0;
+            margin-top: -270px;
+            margin-left: 50px;
+        }
+
+        ol {
+            margin: 25px;
+            line-height: 2.0;
+            font-size: 20px;
+            margin-top: 210px;
+        }
+
+        .logo-image img {
+            position:absolute;
+            display: block;        /* stack vertically */
+            width: 110px; 
+            height: 110px;
+            margin-top:-210px;   /* space between images */
+            margin-left: 29%;
+            z-index: 2;
+        }
+
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@700&display=swap" rel="stylesheet">
+</head>
+<body style="background-image: url('file:///C:/Users/ACER/Documents/codes/code/python/HTML/a9725089-4e27-4d03-a8bb-b3787083dcb9.jpg'); background-size: cover; background-position: center -2%; background-repeat: no-repeat;">
+    <div class="logo-image">
+        <img src="revisedlogo.png">
+    </div>
+
+    <h1>SEA POP</h1>
+    <h2>Ateneo de Zamboanga Senior High</h2>
+    <h3> What's New? </h3>
+    <h4> <span class="highlight"> Version 1.0.1 </span></h4>
+
+    <ol>
+        <li>Improved the overall layout of the entire website.</li>
+        <li>Smoothen out the interactivity of the interfaces 
+           of the website.</li>
+        <li>Added a tracker to the mapping system of SEA POP (A  
+            working-in-progress).</li>
+        <li>Added the Longitude and Latitude of the tracker within the mapping 
+           system.</li>
+        <li>Making it readable for all users, especially the elderly and people
+           who has no idea on using the internet.</li>
+        <li>Created a feedback system in where everyone can see others' feedback.</li>
+        
+    </ol>
+
+    <p>
+        Additional advice from the creator: Expect bugs or glitches along the way since this is still an ongoing website. We will do our best to make the user experience be a smooth sailing for all.</p> 
+     
+    
+    <section>
+        <div class="rectangle"></div>
+        <div class="rectangle2"></div>
+        <div class="vertical-line2"></div>
+        <div class="horizontal-line"></div>
+    </section>
+<nav class="nav">
+    <ul class="nav_menu">
+        <li class="nav_menu-item"><a href="Aboutus.html"> About Us</a></li>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <li class="nav_menu-item"><a href="SEAPOP.html">Main page</a></li>
+        </li>
+    </ul>
+</nav>
+
+</body>
+
+<style>
+
+    #Buttons3-link,
+    #Buttons2-link,
+    #Buttons-link,
+    #Aboutus-link 
+    #SEAPOP-link {
+    position: static;
+    }
+
+    .highlight {
+        font-weight: normal;
+        color: black;
+    }
+
+    h1 {
+        display:flex;
+        position: absolute;
+        top: 6%;
+        left: 15.21%;
+        transform: translate(-50%, -50%);
+        font-size: 70px;
+        font-family: 'Book Antiqua', sans-serif;
+        font-weight: 900;
+        color: white;
+        text-shadow: 2px 2px 5px black;
+        margin: 0;
+        z-index: 2;
+    }
+
+    h2 {
+        display: flex;
+        position: absolute;
+        top:14%;
+        left: 15.21%;
+        transform: translate(-50%, -50%);
+        font-size: 23px;
+        font-family: 'Book Antiqua', sans-serif;
+        font-weight: 400;
+        color: white;
+        text-shadow: 2px 2px 5px black;
+        margin: 0;
+        white-space: nowrap;
+        z-index: 2;
+    }
+
+    h3 {
+        position: absolute;
+        text-align: center;
+        top: 14%;
+        left: 39%;
+        font-size: 45px;
+    }
+
+    h4 {
+        position: absolute;
+        text-align: left;
+        top: 24%;
+        right: 86%;
+        font-size: 20px;
+    }
+
+    p {
+        position:absolute;
+        text-align:center;
+        font-size: 15px;
+        font-family: 'Book Antiqua', sans-serif;
+        max-width: 500px;
+        white-space: nowrap;
+        margin-left: 18px;
+        top: 80%;
+    }
+
+    .nav {
+        position: absolute;
+        top: 28px;
+        right: 50px;
+    }
+
+    .nav_menu {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        gap: 20px;
+        font-size: 30px;
+        margin-top: 10px;
+    }
+
+    .nav_menu-item a {
+        position: relative;
+        font-size: 39px;
+        top: 1px;
+        left: 30px;
+        color: rgb(255, 255, 255); 
+        padding: 5px 15px;
+        background: rgba(25, 63, 108);
+        border-radius: 5px;
+        display: inline-block;
+        text-decoration: none;
+    }
+
+    .dropdown:hover .nav_submenu {
+        display: block;
+    }
+
+    .nav_menu-item a:hover {
+        background: deepskyblue;
+        color: white;
+    }
+
+    
+</style>
+</html>
